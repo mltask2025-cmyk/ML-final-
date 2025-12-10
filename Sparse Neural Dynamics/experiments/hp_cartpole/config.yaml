@@ -1,0 +1,17 @@
+"experiment_name: hp_cartpole\ntask_name: cartpole\noverwrite: true\nseed: 0\ndata:\n\
+  \  data_name: ./cartpole_10000_data.p\n  state_dim: 4\n  action_dim: 1\ntraining:\
+  \ true\ntrain:\n  reset_mask_prob_after_prune: false\n  train_valid_ratio: 0.9\n\
+  \  architecture:\n  - 32\n  - 32\n  - 32\n  n_history: 1\n  n_rollout: 2\n  gumbel:\
+  \ true\n  gumbel_settings:\n    temperature: 0.5\n    hard: true\n  lr: 0.002\n\
+  \  lr_params:\n    adam_beta1: 0.9\n  lr_scheduler:\n    type: StepLR\n    enabled:\
+  \ false\n    step_size: 50\n    gamma: 0.5\n  n_epoch_initial: 50\n  n_epoch_prune:\
+  \ 30\n  batch_size: 512\n  num_workers: 2\n  lam_l1_reg: 0.0005\n  use_sp_loss:\
+  \ true\n  minimize_ID: true\n  ID_loss_weight: 1.0e-05\n  lam_sp_loss: 1.0e-05\n\
+  planning:\n  use_cut: false\n  use_cut_threshold: 0.0001\n  verify_bounds: false\n\
+  \  prune_weights: false\n  prune_weights_threshold: 1.0e-06\n  bounds_extension:\
+  \ 1\n  horizon: 5\n  timeout: 60\nverifier:\n  num_tests: 5\n  error_threshold:\
+  \ 0.001\nlog:\n  log_per_iter: 5\ncompression:\n  num_relu_remain:\n  - 32\n  -\
+  \ 16\n  - 4\n  - 1\n  - 0\nevaluate:\n  model_name: compression_round_3_model.pth\n\
+  \  num_episodes_video: 1\n  visualize_dynamics_model_times: 5\n  visualize_dynamics_model_horizon:\
+  \ 50\n  evaluate_dynamics_model_steps: 20\n  evaluate_dynamics_model_rollout_times:\
+  \ 10\n  eval_prune_baseline: false\n"
